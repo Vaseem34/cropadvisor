@@ -3,257 +3,287 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Crop Advisor</title>
+    <title>AgriSmart | Replicode Edition</title>
     
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <style>
-        /* CSS Variables for Green + White Theme (Slide 9) */
-        :root {
-            --primary-green: #2E7D32;
-            --light-green: #E8F5E9;
-            --text-dark: #1B5E20;
-            --white: #ffffff;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--light-green);
-            color: #333;
-        }
-
-        header {
-            background-color: var(--primary-green);
-            color: var(--white);
-            padding: 1rem;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            padding: 0 1rem;
-        }
-
-        /* Card Styling */
-        .card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
-        h2 {
-            color: var(--text-dark);
-            margin-top: 0;
-        }
-
-        /* Form Styling */
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        select, button {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        button {
-            background-color: var(--primary-green);
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.3s;
-        }
-
-        button:hover {
-            background-color: #1B5E20;
-        }
-
-        /* Map Container (Slide 5) */
-        #map {
-            height: 400px;
-            width: 100%;
-            border-radius: 12px;
-            border: 2px solid var(--primary-green);
-        }
-
-        /* Results Section */
-        #result {
-            grid-column: 1 / -1;
-            background-color: var(--white);
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-            display: none; /* Hidden by default */
-            border-left: 10px solid var(--primary-green);
-        }
-
-        .crop-name {
-            font-size: 2rem;
-            color: var(--primary-green);
-            font-weight: bold;
-        }
-
-        /* Responsive design for mobile */
-        @media (max-width: 768px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>🌱 Smart Crop Advisor</h1>
-        <p>AI-Powered Agriculture Insights</p>
-    </header>
-
-    <div class="container">
-        <div class="card">
-            <h2>Find the Best Crop</h2>
-            <form id="cropForm">
-                <div class="form-group">
-                    <label>Season</label>
-                    <select id="season">
-                        <option value="kharif">Kharif (Monsoon/Summer)</option>
-                        <option value="rabi">Rabi (Winter)</option>
-                        <option value="zaid">Zaid (Summer)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Soil Type</label>
-                    <select id="soil">
-                        <option value="clay">Clayey</option>
-                        <option value="loamy">Loamy</option>
-                        <option value="sandy">Sandy</option>
-                        <option value="black">Black Soil</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Selected Location</label>
-                    <input type="text" id="location-display" value="Click on the map to select" readonly style="background: #f9f9f9;">
-                </div>
-
-                <button type="submit">Get Recommendation</button>
-            </form>
+    <section id="splash-screen">
+        <div class="video-overlay"></div>
+        
+        <div class="intro-sequence">
+            <span class="intro-word" id="word-1">BUILD.</span>
+            <span class="intro-word" id="word-2">THINK.</span>
+            <span class="intro-word" id="word-3">ENHANCE.</span>
         </div>
 
-        <div class="card">
-            <h2>Select Location</h2>
-            <p style="font-size: 0.9rem; color: #666;">Click on the map to set your farm location.</p>
-            <div id="map"></div>
+        <div class="splash-content hidden" id="final-reveal">
+            <div class="logo-box">
+                <i class="fas fa-leaf logo-pulse"></i>
+            </div>
+            <h1 class="mega-title">AGRI<span>SMART</span></h1>
+            <p class="tagline">/// REPLICODE PHASE 2 ///</p>
+            
+            <button class="btn-replicode" onclick="enterDashboard()">
+                INITIALIZE <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <div id="app-container" class="hidden">
+        
+        <nav class="glass-nav">
+            <div class="brand">
+                <i class="fas fa-seedling text-accent"></i> &nbsp;AgriSmart
+            </div>
+            <div class="nav-right">
+                <button class="theme-btn" onclick="toggleTheme()">
+                    <i id="theme-icon" class="fas fa-sun"></i>
+                </button>
+                <select id="lang-selector" class="glass-select" onchange="changeLanguage()">
+                    <option value="en">ENG</option>
+                    <option value="te">TEL</option>
+                    <option value="hi">HIN</option>
+                </select>
+                <div class="profile-badge" onclick="openModal('login-modal')">
+                    <img src="https://ui-avatars.com/api/?name=Farmer&background=00e676&color=000" alt="Profile">
+                    <span>LOGIN</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="layout-grid">
+            
+            <aside class="glass-sidebar">
+                <button class="nav-item active" onclick="switchTab('home')">
+                    <i class="fas fa-grid-2"></i> <span>DASHBOARD</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('advisor')">
+                    <i class="fas fa-brain"></i> <span>AI ADVISOR</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('market')">
+                    <i class="fas fa-chart-line"></i> <span>MARKET</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('soil')">
+                    <i class="fas fa-flask"></i> <span>SOIL LAB</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('schemes')">
+                    <i class="fas fa-landmark"></i> <span>SCHEMES</span>
+                </button>
+            </aside>
+
+            <main class="content-wrapper">
+
+                <section id="home" class="panel active-panel">
+                    <div class="tilt-card hero-card">
+                        <div class="hero-text">
+                            <h2 id="welcome-text">WELCOME BACK.</h2>
+                            <p>SYSTEM STATUS: <span class="text-accent">OPTIMAL</span></p>
+                        </div>
+                        <div class="weather-box">
+                            <i class="fas fa-cloud-sun-rain"></i>
+                            <div>
+                                <span>28°C</span>
+                                <small>HYDERABAD</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-widgets">
+                        <div class="tilt-card widget-card map-wrapper">
+                            <h3><i class="fas fa-globe text-accent"></i> LIVE TERRAIN</h3>
+                            <div id="map"></div>
+                        </div>
+                        <div class="tilt-card widget-card alerts-wrapper">
+                            <h3><i class="fas fa-bell text-accent"></i> ALERTS</h3>
+                            <div class="alert-item high">
+                                <i class="fas fa-bolt"></i>
+                                <div><strong>STORM ALERT</strong><br>Heavy rain (24h)</div>
+                            </div>
+                            <div class="alert-item med">
+                                <i class="fas fa-arrow-up"></i>
+                                <div><strong>MARKET SPIKE</strong><br>Cotton +5%</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="advisor" class="panel">
+                    <div class="tilt-card glass-panel">
+                        <h3>🌱 CROP INTELLIGENCE</h3>
+                        <p class="sub-text">AI ANALYSIS // ENVIRONMENTAL PARAMETERS</p>
+                        
+                        <form id="crop-form" onsubmit="analyzeCrop(event)">
+                            <div class="input-grid">
+                                <div class="field">
+                                    <label>REGION</label>
+                                    <select id="location">
+                                        <option value="south">South India</option>
+                                        <option value="north">North India</option>
+                                        <option value="coastal">Coastal</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>SEASON</label>
+                                    <select id="season">
+                                        <option value="kharif">Kharif</option>
+                                        <option value="rabi">Rabi</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>SOIL TYPE</label>
+                                    <select id="soil">
+                                        <option value="black">Black Soil</option>
+                                        <option value="red">Red Soil</option>
+                                        <option value="loamy">Loamy Soil</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>RAINFALL</label>
+                                    <select id="rainfall">
+                                        <option value="high">High (>1000mm)</option>
+                                        <option value="low">Low (<500mm)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn-replicode full-width">INITIATE ANALYSIS</button>
+                        </form>
+
+                        <div id="advisor-result" class="result-card hidden">
+                            <div class="res-icon"><i class="fas fa-check-double"></i></div>
+                            <div>
+                                <h4 id="rec-name">CALCULATING...</h4>
+                                <p id="rec-reason">PROCESSING...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="market" class="panel">
+                    <div class="tilt-card glass-panel">
+                        <div class="flex-head">
+                            <h3>📊 MARKET DATA</h3>
+                            <button class="btn-outline" onclick="openModal('sell-modal')">+ SELL CROP</button>
+                        </div>
+                        
+                        <div class="chart-box">
+                            <div class="bar-group">
+                                <div class="bar" style="height: 40%" onclick="updatePrice('₹4000')"><span>W1</span></div>
+                                <div class="bar" style="height: 60%" onclick="updatePrice('₹4500')"><span>W2</span></div>
+                                <div class="bar" style="height: 50%" onclick="updatePrice('₹4200')"><span>W3</span></div>
+                                <div class="bar active" style="height: 85%" onclick="updatePrice('₹6200')"><span>TODAY</span></div>
+                            </div>
+                            <p id="price-display">CURRENT PRICE: <strong>₹6200/qt</strong></p>
+                        </div>
+
+                        <h4 class="section-head">LIVE LISTINGS</h4>
+                        <div class="listing-grid" id="market-listings">
+                            </div>
+                    </div>
+                </section>
+
+                <section id="soil" class="panel">
+                    <div class="tilt-card glass-panel">
+                        <h3>🧪 SOIL COMPOSITION</h3>
+                        <p class="sub-text">NPK DIAGNOSTICS // HEALTH CARD</p>
+                        
+                        <div class="input-grid three-col">
+                            <div class="field"><label>NITROGEN (N)</label><input type="number" id="n-val" placeholder="mg/kg"></div>
+                            <div class="field"><label>PHOSPHORUS (P)</label><input type="number" id="p-val" placeholder="mg/kg"></div>
+                            <div class="field"><label>POTASSIUM (K)</label><input type="number" id="k-val" placeholder="mg/kg"></div>
+                        </div>
+                        <button class="btn-replicode full-width" onclick="checkSoil()">RUN DIAGNOSTICS</button>
+                        
+                        <div id="soil-report" class="result-card hidden">
+                            <div class="soil-texture-box">
+                                <div class="sand-visual"></div>
+                                <div>
+                                    <span class="label">DETECTED TEXTURE</span>
+                                    <strong id="texture-type" class="text-accent">ANALYZING...</strong>
+                                </div>
+                            </div>
+
+                            <h4>NUTRIENT BALANCE</h4>
+                            <div class="meter-track"><div id="health-bar" class="meter-fill"></div></div>
+                            <p id="soil-status-text">WAITING FOR DATA...</p>
+                            
+                            <div class="growth-recommendation">
+                                <h5>🌿 OPTIMAL FLORA:</h5>
+                                <p id="growth-list">...</p>
+                            </div>
+
+                            <ul id="soil-tips"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="schemes" class="panel">
+                    <div class="tilt-card glass-panel">
+                        <h3>🏛️ GOV. PROTOCOLS</h3>
+                        <div class="scheme-item">
+                            <div class="sch-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                            <div class="sch-info">
+                                <h4>PM-KISAN NIDHI</h4>
+                                <p>₹6000 ANNUAL SUPPORT.</p>
+                            </div>
+                            <button class="btn-sm">CHECK</button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
         </div>
 
-        <div id="result" class="card">
-            <h2>Recommended Crop:</h2>
-            <div class="crop-name" id="crop-output">Loading...</div>
-            <p id="crop-desc">Description will appear here.</p>
+        <div class="chat-container">
+            <button class="chat-fab" onclick="toggleChat()"><i class="fas fa-comment-dots"></i></button>
+            <div id="chat-window" class="chat-interface">
+                <div class="chat-top">
+                    <span>AGRIBOT AI</span>
+                    <button onclick="toggleChat()"><i class="fas fa-times"></i></button>
+                </div>
+                <div id="chat-body" class="chat-content">
+                    <div class="msg bot">SYSTEM READY. ASK COMMAND.</div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="TYPE HERE..." onkeypress="handleEnter(event)">
+                    <button onclick="sendMessage()">➤</button>
+                </div>
+            </div>
         </div>
+
+        <div id="sell-modal" class="modal-overlay hidden">
+            <div class="modal-box">
+                <h3>NEW LISTING</h3>
+                <input type="text" id="sell-name" placeholder="CROP NAME">
+                <input type="text" id="sell-price" placeholder="PRICE (₹)">
+                <input type="text" id="sell-seller" placeholder="SELLER ID">
+                <div class="modal-btns">
+                    <button class="btn-outline" onclick="closeModal('sell-modal')">ABORT</button>
+                    <button class="btn-replicode" onclick="confirmSell()">DEPLOY</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="login-modal" class="modal-overlay hidden">
+            <div class="modal-box">
+                <h3>ACCESS CONTROL</h3>
+                <input type="text" placeholder="USER ID">
+                <input type="password" placeholder="PASSWORD">
+                <div class="modal-btns">
+                    <button class="btn-outline" onclick="closeModal('login-modal')">ABORT</button>
+                    <button class="btn-replicode" onclick="closeModal('login-modal'); alert('ACCESS GRANTED')">ENTER</button>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <script>
-        // --- 1. Map Integration (Slide 5 Requirements) ---
-        // Initialize map centered on India
-        var map = L.map('map').setView([20.5937, 78.9629], 5);
-
-        // Load map tiles (OpenStreetMap)
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '© OpenStreetMap'
-        }).addTo(map);
-
-        var marker;
-
-        // Handle Map Clicks
-        map.on('click', function(e) {
-            var lat = e.latlng.lat.toFixed(4);
-            var lng = e.latlng.lng.toFixed(4);
-            
-            // Update input field
-            document.getElementById('location-display').value = `Lat: ${lat}, Lng: ${lng}`;
-
-            // Move marker
-            if (marker) {
-                marker.setLatLng(e.latlng);
-            } else {
-                marker = L.marker(e.latlng).addTo(map);
-            }
-        });
-
-        // --- 2. Crop Recommendation Logic (Slide 4 Requirements) ---
-        // Using "Simple If-else rules" / Dataset based approach
-        const cropDatabase = {
-            'kharif': {
-                'clay': { name: 'Rice (Paddy)', desc: 'Requires plenty of water and clayey soil to hold moisture.' },
-                'loamy': { name: 'Sugarcane', desc: 'Thrives in humid climate with well-drained loamy soil.' },
-                'sandy': { name: 'Bajra (Pearl Millet)', desc: 'Good for areas with less rainfall and sandy soil.' },
-                'black': { name: 'Cotton', desc: 'Black soil is often called "Black Cotton Soil" for this reason.' }
-            },
-            'rabi': {
-                'clay': { name: 'Chickpea', desc: 'Cool climate crop that grows well in moisture-retentive soils.' },
-                'loamy': { name: 'Wheat', desc: 'The most popular Rabi crop; requires cool winters and loamy soil.' },
-                'sandy': { name: 'Mustard', desc: 'Can tolerate drier conditions compared to wheat.' },
-                'black': { name: 'Sunflower', desc: 'Can be grown in Rabi season in moisture-retentive black soils.' }
-            },
-            'zaid': {
-                'clay': { name: 'Vegetables', desc: 'Short duration vegetables like spinach.' },
-                'loamy': { name: 'Fodder Crops', desc: 'Quick growing crops for animal feed.' },
-                'sandy': { name: 'Watermelon/Muskmelon', desc: 'Perfect for sandy riverbeds during summer heat.' },
-                'black': { name: 'Groundnut', desc: 'Can be grown if irrigation is available.' }
-            }
-        };
-
-        // --- 3. Frontend Logic ---
-        document.getElementById('cropForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Stop page reload
-
-            const season = document.getElementById('season').value;
-            const soil = document.getElementById('soil').value;
-
-            // Logic: Look up the crop in our database object
-            const recommendation = cropDatabase[season][soil];
-
-            // Display Result
-            const resultDiv = document.getElementById('result');
-            const outputName = document.getElementById('crop-output');
-            const outputDesc = document.getElementById('crop-desc');
-
-            if (recommendation) {
-                outputName.textContent = recommendation.name;
-                outputDesc.textContent = recommendation.desc;
-            } else {
-                outputName.textContent = "General Vegetables";
-                outputDesc.textContent = "Try growing seasonal vegetables suitable for your local temperature.";
-            }
-
-            resultDiv.style.display = 'block';
-            resultDiv.scrollIntoView({ behavior: 'smooth' });
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
